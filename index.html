@@ -1,0 +1,2270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Season's Greetings — Dave &amp; Roz</title>
+
+  <!-- Search-engine privacy & tidy link-preview metadata for GitHub Pages -->
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="googlebot" content="noindex, nofollow" />
+  <meta
+    name="description"
+    content="A Christmas greeting and best wishes for the coming year from Dave and Roz."
+  />
+
+  <!-- Open Graph preview metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Season's Greetings — Dave &amp; Roz" />
+  <meta
+    property="og:description"
+    content="A Christmas greeting and best wishes for the coming year from Dave and Roz."
+  />
+
+  <!-- Twitter Card preview metadata -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Season's Greetings — Dave &amp; Roz" />
+  <meta
+    name="twitter:description"
+    content="A Christmas greeting and best wishes for the coming year from Dave and Roz."
+  />
+
+  <!-- Browser chrome theme color matching the midnight winter sky -->
+  <meta name="theme-color" content="#0a1124" />
+
+  <!-- Inline SVG favicon: champagne-gold four-point star on deep midnight navy -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1124'/%3E%3Cpath fill='%23d8be89' d='M32 7 C33.1 24.4, 39.6 30.9, 57 32 C39.6 33.1, 33.1 39.6, 32 57 C30.9 39.6, 24.4 33.1, 7 32 C24.4 30.9, 30.9 24.4, 32 7 Z'/%3E%3Ccircle cx='32' cy='32' r='2.8' fill='%23fff8e2'/%3E%3C/svg%3E"
+  />
+
+  <!-- Refined editorial serif font with graceful offline serif fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS & RESET
+       Luxury midnight-and-champagne-gold winter stationery palette
+       ========================================================================= */
+    :root {
+      --sky-deep: #090e1c;
+      --sky-mid: #0e1629;
+      --sky-horizon: #131d33;
+      --gold-light: #fff6dc;
+      --gold-champagne: #d8be89;
+      --gold-warm: #e6d09c;
+      --gold-rich: #c9a653;
+      --gold-hairline: rgba(216, 190, 137, 0.28);
+      --gold-hairline-soft: rgba(216, 190, 137, 0.11);
+      --ivory: #f6f2e8;
+      --serif-font: 'Cormorant Garamond', 'Georgia', 'Baskerville', 'Palatino Linotype', serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--sky-deep);
+      color: var(--ivory);
+      font-family: var(--serif-font);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* =========================================================================
+       MIDNIGHT WINTER SKY STAGE
+       Radial winter midnight gradient (#090e1c to #131d33) with warm center glow
+       ========================================================================= */
+    .stage {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      min-height: 100vh;
+      overflow: hidden;
+      background:
+        radial-gradient(
+          ellipse 56% 48% at 50% 48%,
+          rgba(216, 190, 137, 0.085) 0%,
+          rgba(23, 36, 62, 0.36) 44%,
+          rgba(9, 14, 28, 0) 76%
+        ),
+        radial-gradient(
+          circle at 50% 42%,
+          var(--sky-horizon) 0%,
+          var(--sky-mid) 54%,
+          var(--sky-deep) 100%
+        );
+    }
+
+    /* Full-bleed responsive high-DPI canvas */
+    #scene {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+    }
+
+    /* =========================================================================
+       LUXURY STATIONERY HAIRLINE BORDER FRAME
+       Delicate champagne-gold (#d8be89) inset border with refined corner accents
+       ========================================================================= */
+    .stationery-frame {
+      position: fixed;
+      inset: clamp(16px, 3.4vw, 38px);
+      border: 1px solid var(--gold-hairline);
+      border-radius: 3px;
+      pointer-events: none;
+      z-index: 4;
+      box-shadow: 0 0 42px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      animation: frameReveal 1.5s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+    }
+
+    .stationery-frame::before {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border: 1px solid var(--gold-hairline-soft);
+      border-radius: 2px;
+    }
+
+    .corner-accent {
+      position: absolute;
+      width: 13px;
+      height: 13px;
+      border-color: rgba(216, 190, 137, 0.56);
+      border-style: solid;
+      border-width: 0;
+    }
+
+    .corner-accent.tl {
+      top: -1px;
+      left: -1px;
+      border-top-width: 1px;
+      border-left-width: 1px;
+    }
+
+    .corner-accent.tr {
+      top: -1px;
+      right: -1px;
+      border-top-width: 1px;
+      border-right-width: 1px;
+    }
+
+    .corner-accent.bl {
+      bottom: -1px;
+      left: -1px;
+      border-bottom-width: 1px;
+      border-left-width: 1px;
+    }
+
+    .corner-accent.br {
+      bottom: -1px;
+      right: -1px;
+      border-bottom-width: 1px;
+      border-right-width: 1px;
+    }
+
+    @keyframes frameReveal {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* =========================================================================
+       DISCREET MUTE / UNMUTE BUTTON (TOP-RIGHT INSIDE FRAME)
+       ========================================================================= */
+    .audio-toggle {
+      position: fixed;
+      top: calc(clamp(16px, 3.4vw, 38px) + 14px);
+      right: calc(clamp(16px, 3.4vw, 38px) + 14px);
+      z-index: 9;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid rgba(216, 190, 137, 0.24);
+      background: rgba(9, 14, 28, 0.34);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: rgba(216, 190, 137, 0.72);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      animation: frameReveal 1.5s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
+      transition:
+        color 0.3s ease,
+        border-color 0.3s ease,
+        background-color 0.3s ease,
+        transform 0.2s ease;
+      touch-action: manipulation;
+    }
+
+    .audio-toggle:hover,
+    .audio-toggle:focus-visible {
+      color: var(--gold-light);
+      border-color: rgba(216, 190, 137, 0.56);
+      background: rgba(19, 29, 51, 0.58);
+      outline: none;
+    }
+
+    .audio-toggle:active {
+      transform: scale(0.95);
+    }
+
+    .audio-toggle svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .audio-toggle .icon-muted {
+      display: none;
+    }
+
+    .audio-toggle[aria-pressed='true'] .icon-sound {
+      display: none;
+    }
+
+    .audio-toggle[aria-pressed='true'] .icon-muted {
+      display: block;
+    }
+
+    /* =========================================================================
+       MINIMALIST STATIONERY OPENING COVER
+       Unlocks Web Audio API cleanly on user gesture, fades out over 0.7s
+       ========================================================================= */
+    .cover-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 7;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: clamp(28px, 7vw, 64px);
+      cursor: pointer;
+      opacity: 1;
+      transition:
+        opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .cover-layer.is-hidden {
+      opacity: 0;
+      transform: scale(1.015);
+      pointer-events: none;
+    }
+
+    .cover-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(18px, 3vh, 28px);
+      opacity: 0;
+      animation: coverEntrance 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+    }
+
+    @keyframes coverEntrance {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .cover-star {
+      width: clamp(22px, 3.2vw, 30px);
+      height: clamp(22px, 3.2vw, 30px);
+      filter: drop-shadow(0 0 12px rgba(216, 190, 137, 0.45));
+      animation: starBreathe 4.2s ease-in-out infinite;
+    }
+
+    @keyframes starBreathe {
+      0%,
+      100% {
+        opacity: 0.78;
+        transform: scale(0.96);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.05);
+      }
+    }
+
+    .cover-label {
+      font-family: var(--serif-font);
+      font-weight: 400;
+      font-size: clamp(0.86rem, 1.8vw, 1.05rem);
+      letter-spacing: 0.36em;
+      text-transform: uppercase;
+      font-variant-caps: small-caps;
+      color: var(--gold-champagne);
+      padding-left: 0.36em;
+      text-shadow: 0 1px 16px rgba(216, 190, 137, 0.2);
+    }
+
+    .cover-rule {
+      width: 44px;
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        rgba(216, 190, 137, 0) 0%,
+        rgba(216, 190, 137, 0.55) 50%,
+        rgba(216, 190, 137, 0) 100%
+      );
+    }
+
+    .open-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      margin-top: 4px;
+      padding: 11px 36px;
+      border-radius: 999px;
+      border: 1px solid rgba(216, 190, 137, 0.48);
+      background: rgba(9, 14, 28, 0.32);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: var(--ivory);
+      font-family: var(--serif-font);
+      font-size: clamp(0.95rem, 1.9vw, 1.08rem);
+      font-weight: 400;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      padding-left: calc(36px + 0.28em);
+      cursor: pointer;
+      transition:
+        color 0.35s ease,
+        border-color 0.35s ease,
+        background-color 0.35s ease,
+        box-shadow 0.35s ease,
+        transform 0.25s ease;
+      touch-action: manipulation;
+    }
+
+    .open-btn:hover,
+    .open-btn:focus-visible {
+      color: var(--gold-light);
+      border-color: rgba(216, 190, 137, 0.85);
+      background: rgba(19, 29, 51, 0.58);
+      box-shadow: 0 0 26px rgba(216, 190, 137, 0.18);
+      outline: none;
+    }
+
+    .open-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* =========================================================================
+       FINAL MESSAGE OVERLAY (PHASE 3)
+       Crisp editorial serif typography fading up as the flurry subsides
+       ========================================================================= */
+    .message-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: clamp(32px, 8vw, 88px);
+      pointer-events: none;
+    }
+
+    .final-wish {
+      max-width: 720px;
+      font-family: var(--serif-font);
+      font-weight: 300;
+      font-size: clamp(1.55rem, 3.6vw, 2.85rem);
+      line-height: 1.38;
+      letter-spacing: 0.055em;
+      color: var(--ivory);
+      text-shadow: 0 2px 24px rgba(216, 190, 137, 0.16), 0 1px 12px rgba(6, 10, 20, 0.58);
+      opacity: 0;
+      transform: translateY(13px);
+      transition:
+        opacity 1.95s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 2.05s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .final-wish.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Delicate champagne-gold hairline divider that draws gently outward */
+    .gold-rule {
+      width: clamp(58px, 9.5vw, 100px);
+      height: 1px;
+      margin: clamp(18px, 3vh, 28px) auto;
+      background: linear-gradient(
+        90deg,
+        rgba(216, 190, 137, 0) 0%,
+        rgba(216, 190, 137, 0.78) 50%,
+        rgba(216, 190, 137, 0) 100%
+      );
+      opacity: 0;
+      transform: scaleX(0.08);
+      transition:
+        opacity 1.35s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 1.55s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .gold-rule.visible {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+
+    .final-signature {
+      font-family: var(--serif-font);
+      font-style: italic;
+      font-weight: 300;
+      font-size: clamp(1.22rem, 2.5vw, 1.95rem);
+      line-height: 1.4;
+      letter-spacing: 0.07em;
+      color: var(--gold-champagne);
+      text-shadow: 0 2px 20px rgba(216, 190, 137, 0.2), 0 1px 10px rgba(6, 10, 20, 0.52);
+      opacity: 0;
+      transform: translateY(11px);
+      transition:
+        opacity 1.85s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 1.95s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .final-signature.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Quick fade-out utility when Replay is tapped */
+    .instant-reset {
+      transition: opacity 0.38s ease, transform 0.38s ease !important;
+    }
+
+    /* =========================================================================
+       SUBTLE REPLAY CONTROL (BOTTOM CENTER)
+       ========================================================================= */
+    .replay-wrap {
+      position: fixed;
+      left: 50%;
+      bottom: clamp(28px, 6.2vh, 56px);
+      transform: translateX(-50%);
+      z-index: 6;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 1.45s ease;
+    }
+
+    .replay-wrap.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .replay-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(216, 190, 137, 0.28);
+      background: rgba(9, 14, 28, 0.36);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: rgba(216, 190, 137, 0.78);
+      font-family: var(--serif-font);
+      font-size: 0.88rem;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition:
+        color 0.35s ease,
+        border-color 0.35s ease,
+        background-color 0.35s ease,
+        transform 0.25s ease;
+      touch-action: manipulation;
+    }
+
+    .replay-btn:hover,
+    .replay-btn:focus-visible {
+      color: var(--gold-light);
+      border-color: rgba(216, 190, 137, 0.62);
+      background: rgba(19, 29, 51, 0.56);
+      outline: none;
+    }
+
+    .replay-btn:active {
+      transform: scale(0.97);
+    }
+
+    .replay-icon {
+      width: 12px;
+      height: 12px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: 0.85;
+    }
+
+    /* Screen-reader accessibility */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-height: 460px) {
+      .stationery-frame {
+        inset: 12px;
+      }
+      .audio-toggle {
+        top: 22px;
+        right: 22px;
+        width: 34px;
+        height: 34px;
+      }
+      .gold-rule {
+        margin: 12px auto;
+      }
+      .replay-wrap {
+        bottom: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage" aria-label="Animated Christmas greeting card from Dave and Roz">
+    <!-- Accessible title for screen readers -->
+    <h1 class="sr-only">Happy Christmas — And best wishes for the coming year from Dave and Roz</h1>
+
+    <!-- Full-viewport responsive high-DPI canvas -->
+    <canvas id="scene" aria-hidden="true"></canvas>
+
+    <!-- Delicate champagne-gold inset border -->
+    <div class="stationery-frame" aria-hidden="true">
+      <span class="corner-accent tl"></span>
+      <span class="corner-accent tr"></span>
+      <span class="corner-accent bl"></span>
+      <span class="corner-accent br"></span>
+    </div>
+
+    <!-- Discreet top-right mute/unmute toggle inside the frame -->
+    <button
+      id="audioToggle"
+      class="audio-toggle"
+      type="button"
+      aria-pressed="false"
+      aria-label="Mute music"
+      title="Mute / unmute music"
+    >
+      <!-- Unmuted speaker icon -->
+      <svg class="icon-sound" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M11 5.5 6.5 9.2H3.5v5.6h3l4.5 3.7V5.5Z" />
+        <path d="M15.4 8.8a4.6 4.6 0 0 1 0 6.4" />
+        <path d="M18.2 6.2a8.2 8.2 0 0 1 0 11.6" />
+      </svg>
+      <!-- Muted speaker icon -->
+      <svg class="icon-muted" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M11 5.5 6.5 9.2H3.5v5.6h3l4.5 3.7V5.5Z" />
+        <path d="m16 9.5 5 5" />
+        <path d="m21 9.5-5 5" />
+      </svg>
+    </button>
+
+    <!-- Minimalist opening stationery cover (unlocks Web Audio reliably) -->
+    <section id="coverLayer" class="cover-layer" aria-label="Open Christmas greeting">
+      <div class="cover-inner">
+        <!-- Delicate four-point champagne-gold star ornament -->
+        <svg class="cover-star" viewBox="0 0 32 32" aria-hidden="true">
+          <defs>
+            <radialGradient id="starGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fff8e2" />
+              <stop offset="55%" stop-color="#d8be89" />
+              <stop offset="100%" stop-color="#b8944a" />
+            </radialGradient>
+          </defs>
+          <path
+            fill="url(#starGrad)"
+            d="M16 1 C16.6 12.2, 19.8 15.4, 31 16 C19.8 16.6, 16.6 19.8, 16 31 C15.4 19.8, 12.2 16.6, 1 16 C12.2 15.4, 15.4 12.2, 16 1 Z"
+          />
+          <circle cx="16" cy="16" r="1.4" fill="#ffffff" opacity="0.9" />
+        </svg>
+
+        <p class="cover-label">A Christmas Greeting</p>
+        <div class="cover-rule" aria-hidden="true"></div>
+        <button id="openBtn" class="open-btn" type="button">Open</button>
+      </div>
+    </section>
+
+    <!-- Calm Phase 3 final greeting -->
+    <section class="message-layer" aria-live="polite">
+      <p id="finalWish" class="final-wish">And best wishes for the coming year</p>
+      <div id="goldRule" class="gold-rule" aria-hidden="true"></div>
+      <p id="finalSignature" class="final-signature">from Dave and Roz</p>
+    </section>
+
+    <!-- Subtle bottom-center Replay button -->
+    <div id="replayWrap" class="replay-wrap">
+      <button id="replayBtn" class="replay-btn" type="button" aria-label="Replay Christmas greeting">
+        <svg class="replay-icon" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M2.6 8a5.4 5.4 0 1 1 1.4 3.6" />
+          <path d="M2.6 4.4V8h3.6" />
+        </svg>
+        <span>Replay</span>
+      </button>
+    </div>
+  </main>
+
+  <script>
+    /**
+     * =========================================================================
+     * SEASON'S GREETINGS — CHOREOGRAPHED CANVAS & MEDIEVAL CHORAL AUDIO ENGINE
+     * 100% self-contained single file; zero external audio or JS dependencies.
+     *
+     * Visual & Musical Synchronization (after user clicks "Open"):
+     *   0.0s – 2.5s : "HAPPY CHRISTMAS" fades in with luminous gold foil sheen,
+     *                 four-point star glints, and fine micro-sparkles.
+     *   2.2s        : Bespoke ~6.5s Tudor/medieval cathedral choral score begins
+     *                 just before the letters blow away.
+     *   2.6s – 5.6s : Winter breeze builds into a swirling snow flurry; pixels
+     *                 of "HAPPY CHRISTMAS" crumble into gold & frost dust.
+     *   5.7s – 8.4s : Flurry subsides into tranquil snowfall; final message,
+     *                 gold hairline divider (6.8s), and signature (7.2s) fade up.
+     *   8.7s        : Choral progression finishes on a luminous E major Tierce
+     *                 de Picardie and blooms into a lingering cathedral reverb.
+     *   9.6s        : Subtle Replay button fades in at bottom center.
+     * =========================================================================
+     */
+    (function () {
+      'use strict';
+
+      try {
+        /* ---------------------------------------------------------------------
+           DOM REFERENCES
+           --------------------------------------------------------------------- */
+        const canvas = document.getElementById('scene');
+        const ctx = canvas.getContext('2d');
+        const coverLayerEl = document.getElementById('coverLayer');
+        const openBtn = document.getElementById('openBtn');
+        const audioToggleBtn = document.getElementById('audioToggle');
+        const finalWishEl = document.getElementById('finalWish');
+        const goldRuleEl = document.getElementById('goldRule');
+        const finalSignatureEl = document.getElementById('finalSignature');
+        const replayWrapEl = document.getElementById('replayWrap');
+        const replayBtn = document.getElementById('replayBtn');
+
+        /* ---------------------------------------------------------------------
+           TIMELINE & COLOR CONSTANTS
+           --------------------------------------------------------------------- */
+        const TIMELINE = {
+          textFadeStart: 0.15,
+          textFadeEnd: 1.75,
+          musicStart: 2.2,
+          gustStart: 2.45,
+          dissolveStart: 2.6,
+          gustPeak: 4.05,
+          dissolveEnd: 4.95,
+          gustEnd: 5.75,
+          wishReveal: 5.7,
+          ruleReveal: 6.8,
+          sigReveal: 7.2,
+          replayReveal: 9.6
+        };
+
+        const PALETTE = {
+          goldBright: '#fff6dc',
+          goldChampagne: '#d8be89',
+          goldWarm: '#e6d09c',
+          goldRich: '#c9a653',
+          ivory: '#f6f2e8',
+          frostWhite: '#ffffff',
+          frostBlue: '#dce9f8'
+        };
+
+        const prefersReducedMotion =
+          window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        /* =====================================================================
+           MEDIEVAL / TUDOR POLYPHONIC CATHEDRAL CHOIR ENGINE (WEB AUDIO API)
+           Inspired by William Mundy's "Vox Patris Caelestis" and
+           "Veni, veni, Emmanuel" (E Aeolian -> Tierce de Picardie).
+           ===================================================================== */
+        const ChoralEngine = (function () {
+          let audioCtx = null;
+          let masterGain = null;
+          let muteGain = null;
+          let dryBus = null;
+          let wetBus = null;
+          let convolver = null;
+          let masterLowpass = null;
+          let compressor = null;
+          let isMuted = false;
+
+          // Active playback session handle for clean stop/disposal on Replay
+          let currentSession = null;
+
+          /**
+           * Procedurally synthesizes a rich 3.2-second true-stereo cathedral
+           * stone-vault impulse response with soft early reflections and warm
+           * exponential high-frequency damping (zero harsh metallic ringing).
+           */
+          function createCathedralImpulse(context, durationSec) {
+            const sampleRate = context.sampleRate;
+            const length = Math.floor(sampleRate * durationSec);
+            const impulse = context.createBuffer(2, length, sampleRate);
+
+            for (let ch = 0; ch < 2; ch++) {
+              const data = impulse.getChannelData(ch);
+              // Two-pole gentle low-pass smoothing states for stone-vault warmth
+              let lp1 = 0;
+              let lp2 = 0;
+
+              for (let i = 0; i < length; i++) {
+                const t = i / sampleRate;
+                const progress = i / length;
+
+                // Soft pre-delay (~24ms) + smooth bloom into exponential cathedral tail
+                let env = 0;
+                if (t > 0.022) {
+                  const attackBloom = Math.min(1, (t - 0.022) / 0.09);
+                  env = attackBloom * Math.pow(1 - progress, 2.55);
+                }
+
+                // Subtle stereo early reflections (stone pillars & nave walls)
+                let early = 0;
+                if (
+                  Math.abs(t - (0.031 + ch * 0.007)) < 0.0006 ||
+                  Math.abs(t - (0.058 + ch * 0.011)) < 0.0006 ||
+                  Math.abs(t - (0.094 - ch * 0.008)) < 0.0006
+                ) {
+                  early = (Math.random() * 2 - 1) * 0.28;
+                }
+
+                const white = Math.random() * 2 - 1;
+                // Progressively darken tail so reverb decays into warm stone resonance
+                const cutoffCoeff = Math.max(0.06, 0.28 * (1 - progress * 0.72));
+                lp1 += cutoffCoeff * (white - lp1);
+                lp2 += cutoffCoeff * 0.85 * (lp1 - lp2);
+
+                data[i] = (lp2 * env + early) * 0.92;
+              }
+            }
+            return impulse;
+          }
+
+          /**
+           * Initializes & unlocks Web Audio API inside a direct user gesture.
+           */
+          function unlock() {
+            try {
+              const AudioCtxClass = window.AudioContext || window.webkitAudioContext;
+              if (!AudioCtxClass) return false;
+
+              if (!audioCtx) {
+                audioCtx = new AudioCtxClass();
+
+                // Master dynamic & tonal safety chain
+                compressor = audioCtx.createDynamicsCompressor();
+                compressor.threshold.setValueAtTime(-15, audioCtx.currentTime);
+                compressor.knee.setValueAtTime(20, audioCtx.currentTime);
+                compressor.ratio.setValueAtTime(3.2, audioCtx.currentTime);
+                compressor.attack.setValueAtTime(0.025, audioCtx.currentTime);
+                compressor.release.setValueAtTime(0.28, audioCtx.currentTime);
+
+                masterLowpass = audioCtx.createBiquadFilter();
+                masterLowpass.type = 'lowpass';
+                masterLowpass.frequency.setValueAtTime(3550, audioCtx.currentTime);
+                masterLowpass.Q.setValueAtTime(0.55, audioCtx.currentTime);
+
+                muteGain = audioCtx.createGain();
+                muteGain.gain.setValueAtTime(isMuted ? 0.0001 : 1.0, audioCtx.currentTime);
+
+                masterGain = audioCtx.createGain();
+                masterGain.gain.setValueAtTime(0.86, audioCtx.currentTime);
+
+                // Dry & cathedral convolution reverb parallel buses (~48% wet mix)
+                dryBus = audioCtx.createGain();
+                dryBus.gain.setValueAtTime(0.52, audioCtx.currentTime);
+
+                wetBus = audioCtx.createGain();
+                wetBus.gain.setValueAtTime(0.54, audioCtx.currentTime);
+
+                convolver = audioCtx.createConvolver();
+                convolver.buffer = createCathedralImpulse(audioCtx, 3.25);
+
+                dryBus.connect(masterLowpass);
+                wetBus.connect(convolver);
+                convolver.connect(masterLowpass);
+
+                masterLowpass.connect(compressor);
+                compressor.connect(muteGain);
+                muteGain.connect(masterGain);
+                masterGain.connect(audioCtx.destination);
+              }
+
+              if (audioCtx.state === 'suspended') {
+                audioCtx.resume().catch(function () {});
+              }
+
+              // Silent 1-sample unlock pulse for strict mobile Safari audio policies
+              const silentBuf = audioCtx.createBuffer(1, 1, audioCtx.sampleRate);
+              const silentSrc = audioCtx.createBufferSource();
+              silentSrc.buffer = silentBuf;
+              silentSrc.connect(audioCtx.destination);
+              silentSrc.start(0);
+
+              return true;
+            } catch (e) {
+              return false;
+            }
+          }
+
+          /**
+           * Smoothly toggles mute/unmute without clicks or pops.
+           */
+          function setMuted(muted) {
+            isMuted = Boolean(muted);
+            if (audioCtx && muteGain) {
+              const now = audioCtx.currentTime;
+              muteGain.gain.cancelScheduledValues(now);
+              muteGain.gain.setValueAtTime(Math.max(0.0001, muteGain.gain.value), now);
+              muteGain.gain.exponentialRampToValueAtTime(isMuted ? 0.0001 : 1.0, now + 0.075);
+            }
+          }
+
+          /**
+           * Gracefully fades out and disposes any currently playing choral nodes.
+           */
+          function stopAll() {
+            if (!currentSession || !audioCtx) return;
+
+            const session = currentSession;
+            currentSession = null;
+
+            try {
+              const now = audioCtx.currentTime;
+              session.gainNode.gain.cancelScheduledValues(now);
+              session.gainNode.gain.setValueAtTime(
+                Math.max(0.0001, session.gainNode.gain.value),
+                now
+              );
+              session.gainNode.gain.exponentialRampToValueAtTime(0.0001, now + 0.065);
+
+              window.setTimeout(function () {
+                session.oscillators.forEach(function (osc) {
+                  try {
+                    osc.stop();
+                    osc.disconnect();
+                  } catch (e) {}
+                });
+                try {
+                  session.gainNode.disconnect();
+                } catch (e) {}
+              }, 95);
+            } catch (e) {}
+          }
+
+          /**
+           * Synthesizes one sung cathedral choir voice with:
+           *   - Two subtly detuned oscillators (sawtooth + triangle) + warm sine fundamental
+           *   - Delayed, gentle natural vocal vibrato (~4.8-5.3 Hz LFO)
+           *   - Parallel bandpass formant filters tuned to a pure "oo/oh" choral vowel
+           *   - Subtle warm low-passed fundamental body (keeps bass/tenor rich)
+           *   - Smooth sung envelope & stereo choir placement
+           */
+          function scheduleChoirVoice(session, opts) {
+            const start = opts.start;
+            const dur = opts.duration;
+            const end = start + dur;
+            const attack = opts.attack || 0.55;
+            const release = opts.release || 0.85;
+            const stopTime = end + release + 0.12;
+            const freq = opts.freq;
+            const level = opts.gain || 0.16;
+
+            // Voice source mixer
+            const sourceMix = audioCtx.createGain();
+            sourceMix.gain.setValueAtTime(1.0, start);
+
+            // 1. Warm sawtooth (slightly flat for natural choral ensemble width)
+            const oscSaw = audioCtx.createOscillator();
+            oscSaw.type = 'sawtooth';
+            oscSaw.frequency.setValueAtTime(freq, start);
+            oscSaw.detune.setValueAtTime(-3.8 - Math.random() * 1.1, start);
+            const sawGain = audioCtx.createGain();
+            sawGain.gain.setValueAtTime(0.32, start);
+
+            // 2. Warm triangle (slightly sharp)
+            const oscTri = audioCtx.createOscillator();
+            oscTri.type = 'triangle';
+            oscTri.frequency.setValueAtTime(freq, start);
+            oscTri.detune.setValueAtTime(3.6 + Math.random() * 1.2, start);
+            const triGain = audioCtx.createGain();
+            triGain.gain.setValueAtTime(0.45, start);
+
+            // 3. Pure sine fundamental for angelic cathedral clarity
+            const oscSine = audioCtx.createOscillator();
+            oscSine.type = 'sine';
+            oscSine.frequency.setValueAtTime(freq, start);
+            const sineGain = audioCtx.createGain();
+            sineGain.gain.setValueAtTime(0.42, start);
+
+            oscSaw.connect(sawGain);
+            oscTri.connect(triGain);
+            oscSine.connect(sineGain);
+            sawGain.connect(sourceMix);
+            triGain.connect(sourceMix);
+            sineGain.connect(sourceMix);
+
+            // Delayed natural vocal vibrato (Tudor straight-tone blooming into gentle warmth)
+            const lfo = audioCtx.createOscillator();
+            lfo.type = 'sine';
+            lfo.frequency.setValueAtTime(4.75 + Math.random() * 0.55, start);
+
+            const lfoDepth = audioCtx.createGain();
+            const vibAmountHz = freq * (opts.vibratoRatio || 0.0042);
+            lfoDepth.gain.setValueAtTime(0.0001, start);
+            lfoDepth.gain.setValueAtTime(0.0001, start + Math.min(0.38, dur * 0.25));
+            lfoDepth.gain.linearRampToValueAtTime(vibAmountHz, start + Math.min(1.1, dur * 0.65));
+
+            lfo.connect(lfoDepth);
+            lfoDepth.connect(oscSaw.frequency);
+            lfoDepth.connect(oscTri.frequency);
+            lfoDepth.connect(oscSine.frequency);
+
+            // Parallel cathedral choral "oo / oh" vowel formant filter bank
+            const vowelShift = opts.bright ? 1.06 : 1.0;
+            const f1 = audioCtx.createBiquadFilter();
+            f1.type = 'bandpass';
+            f1.frequency.setValueAtTime(380 * vowelShift, start);
+            f1.Q.setValueAtTime(3.8, start);
+            const f1Gain = audioCtx.createGain();
+            f1Gain.gain.setValueAtTime(0.95, start);
+
+            const f2 = audioCtx.createBiquadFilter();
+            f2.type = 'bandpass';
+            f2.frequency.setValueAtTime(850 * vowelShift, start);
+            f2.Q.setValueAtTime(4.8, start);
+            const f2Gain = audioCtx.createGain();
+            f2Gain.gain.setValueAtTime(0.52, start);
+
+            const f3 = audioCtx.createBiquadFilter();
+            f3.type = 'bandpass';
+            f3.frequency.setValueAtTime(2300, start);
+            f3.Q.setValueAtTime(6.2, start);
+            const f3Gain = audioCtx.createGain();
+            f3Gain.gain.setValueAtTime(opts.bright ? 0.16 : 0.09, start);
+
+            // Warm fundamental support so bass & tenor notes retain fullness below F1
+            const bodyLP = audioCtx.createBiquadFilter();
+            bodyLP.type = 'lowpass';
+            bodyLP.frequency.setValueAtTime(Math.max(260, freq * 1.45), start);
+            bodyLP.Q.setValueAtTime(0.7, start);
+            const bodyGain = audioCtx.createGain();
+            bodyGain.gain.setValueAtTime(freq < 230 ? 0.42 : 0.2, start);
+
+            // Voice envelope & stereo placement
+            const envGain = audioCtx.createGain();
+            envGain.gain.setValueAtTime(0.0001, start);
+            envGain.gain.linearRampToValueAtTime(level, start + attack);
+            // Subtle natural breath swell mid-note
+            const sustainPoint = Math.max(start + attack + 0.05, end - 0.15);
+            envGain.gain.linearRampToValueAtTime(level * 0.94, sustainPoint);
+            envGain.gain.exponentialRampToValueAtTime(0.0001, end + release);
+
+            sourceMix.connect(f1);
+            sourceMix.connect(f2);
+            sourceMix.connect(f3);
+            sourceMix.connect(bodyLP);
+
+            f1.connect(f1Gain);
+            f2.connect(f2Gain);
+            f3.connect(f3Gain);
+            bodyLP.connect(bodyGain);
+
+            f1Gain.connect(envGain);
+            f2Gain.connect(envGain);
+            f3Gain.connect(envGain);
+            bodyGain.connect(envGain);
+
+            // Optional stereo panning (graceful fallback if StereoPannerNode unavailable)
+            if (typeof audioCtx.createStereoPanner === 'function') {
+              const panner = audioCtx.createStereoPanner();
+              panner.pan.setValueAtTime(opts.pan || 0, start);
+              envGain.connect(panner);
+              panner.connect(session.gainNode);
+            } else {
+              envGain.connect(session.gainNode);
+            }
+
+            oscSaw.start(start);
+            oscTri.start(start);
+            oscSine.start(start);
+            lfo.start(start);
+
+            oscSaw.stop(stopTime);
+            oscTri.stop(stopTime);
+            oscSine.stop(stopTime);
+            lfo.stop(stopTime);
+
+            session.oscillators.push(oscSaw, oscTri, oscSine, lfo);
+          }
+
+          /**
+           * Ultra-subtle medieval portative organ / harp shimmer on chord transitions.
+           * Kept delicate and veiled inside the cathedral reverb (never bell-like).
+           */
+          function schedulePortativeShimmer(session, freq, startTime, gainLevel, panPos) {
+            const osc1 = audioCtx.createOscillator();
+            osc1.type = 'sine';
+            osc1.frequency.setValueAtTime(freq, startTime);
+
+            const osc2 = audioCtx.createOscillator();
+            osc2.type = 'triangle';
+            osc2.frequency.setValueAtTime(freq * 2, startTime);
+
+            const harmGain = audioCtx.createGain();
+            harmGain.gain.setValueAtTime(0.16, startTime);
+
+            const filter = audioCtx.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(2100, startTime);
+
+            const env = audioCtx.createGain();
+            env.gain.setValueAtTime(0.0001, startTime);
+            env.gain.linearRampToValueAtTime(gainLevel, startTime + 0.14);
+            env.gain.exponentialRampToValueAtTime(0.0001, startTime + 1.65);
+
+            osc1.connect(filter);
+            osc2.connect(harmGain);
+            harmGain.connect(filter);
+            filter.connect(env);
+
+            if (typeof audioCtx.createStereoPanner === 'function') {
+              const panner = audioCtx.createStereoPanner();
+              panner.pan.setValueAtTime(panPos || 0, startTime);
+              env.connect(panner);
+              panner.connect(session.wetSend);
+            } else {
+              env.connect(session.wetSend);
+            }
+
+            osc1.start(startTime);
+            osc2.start(startTime);
+            osc1.stop(startTime + 1.75);
+            osc2.stop(startTime + 1.75);
+
+            session.oscillators.push(osc1, osc2);
+          }
+
+          /**
+           * Plays the ~6.5-second Tudor / medieval 4-to-5-part choral progression
+           * (plus warm lingering cathedral reverb tail).
+           */
+          function playScore() {
+            if (!unlock() || !audioCtx) return;
+            if (audioCtx.state === 'suspended') {
+              audioCtx.resume().catch(function () {});
+            }
+
+            stopAll();
+
+            const sessionGain = audioCtx.createGain();
+            sessionGain.gain.setValueAtTime(1.0, audioCtx.currentTime);
+            sessionGain.connect(dryBus);
+            sessionGain.connect(wetBus);
+
+            // Reverb-only send for ultra-subtle medieval portative shimmer
+            const wetSend = audioCtx.createGain();
+            wetSend.gain.setValueAtTime(0.95, audioCtx.currentTime);
+            wetSend.connect(wetBus);
+
+            const session = {
+              gainNode: sessionGain,
+              wetSend: wetSend,
+              oscillators: []
+            };
+            currentSession = session;
+
+            // Slight lookahead (40ms) ensures rock-solid sample-accurate chord timing
+            const t0 = audioCtx.currentTime + 0.04;
+
+            /* -----------------------------------------------------------------
+               CHORD 1 (0.0s – 1.6s): E minor open modal sonority (E Aeolian)
+               Evokes Veni, veni, Emmanuel's opening fifth & Mundy's treble lift
+               ----------------------------------------------------------------- */
+            // Bass E3 (164.81 Hz)
+            scheduleChoirVoice(session, {
+              freq: 164.81, start: t0 + 0.0, duration: 1.72,
+              attack: 0.52, release: 0.72, gain: 0.21, pan: -0.22
+            });
+            // Tenor B3 (246.94 Hz)
+            scheduleChoirVoice(session, {
+              freq: 246.94, start: t0 + 0.05, duration: 1.66,
+              attack: 0.54, release: 0.72, gain: 0.16, pan: 0.16
+            });
+            // Alto G4 (392.00 Hz) — held seamlessly across barline into Chord 2 as 4-3 suspension!
+            scheduleChoirVoice(session, {
+              freq: 392.00, start: t0 + 0.10, duration: 2.15,
+              attack: 0.56, release: 0.52, gain: 0.15, pan: -0.32
+            });
+            // Treble enters softly on E4 (329.63 Hz)
+            scheduleChoirVoice(session, {
+              freq: 329.63, start: t0 + 0.0, duration: 0.62,
+              attack: 0.44, release: 0.48, gain: 0.13, pan: 0.28, bright: true
+            });
+            // Treble lifts gracefully at 0.45s to soaring B4 (493.88 Hz)
+            scheduleChoirVoice(session, {
+              freq: 493.88, start: t0 + 0.45, duration: 1.28,
+              attack: 0.52, release: 0.68, gain: 0.165, pan: 0.26, bright: true
+            });
+            // Subtle medieval portative shimmer on Chord 1 entry
+            schedulePortativeShimmer(session, 659.25, t0 + 0.06, 0.022, -0.18);
+            schedulePortativeShimmer(session, 987.77, t0 + 0.46, 0.014, 0.22);
+
+            /* -----------------------------------------------------------------
+               CHORD 2 (1.6s – 3.2s): D major (modal VII in E Aeolian)
+               Tudor 4-3 suspension (Alto G4 -> F#4 at 2.15s), Treble A4 -> C5
+               ----------------------------------------------------------------- */
+            // Bass D3 (146.83 Hz)
+            scheduleChoirVoice(session, {
+              freq: 146.83, start: t0 + 1.60, duration: 1.72,
+              attack: 0.50, release: 0.72, gain: 0.22, pan: -0.22
+            });
+            // Tenor A3 (220.00 Hz)
+            scheduleChoirVoice(session, {
+              freq: 220.00, start: t0 + 1.62, duration: 1.70,
+              attack: 0.52, release: 0.72, gain: 0.165, pan: 0.18
+            });
+            // Alto resolves 4-3 suspension down from G4 to F#4 (369.99 Hz) at 2.15s
+            scheduleChoirVoice(session, {
+              freq: 369.99, start: t0 + 2.15, duration: 1.18,
+              attack: 0.46, release: 0.64, gain: 0.155, pan: -0.32
+            });
+            // Treble floats onto A4 (440.00 Hz)
+            scheduleChoirVoice(session, {
+              freq: 440.00, start: t0 + 1.62, duration: 0.96,
+              attack: 0.46, release: 0.56, gain: 0.155, pan: 0.26, bright: true
+            });
+            // Treble rises luminously to C5 (523.25 Hz) at 2.45s
+            scheduleChoirVoice(session, {
+              freq: 523.25, start: t0 + 2.45, duration: 0.92,
+              attack: 0.46, release: 0.64, gain: 0.165, pan: 0.24, bright: true
+            });
+            // Subtle medieval portative shimmer on Chord 2
+            schedulePortativeShimmer(session, 587.33, t0 + 1.62, 0.02, 0.15);
+            schedulePortativeShimmer(session, 880.00, t0 + 2.16, 0.013, -0.20);
+
+            /* -----------------------------------------------------------------
+               CHORD 3 (3.2s – 4.8s): A minor plagal approach
+               Bass A2 + E3, Tenor C4, Alto E4, Treble descends B4 -> A4
+               ----------------------------------------------------------------- */
+            // Deep Bass A2 (110.00 Hz)
+            scheduleChoirVoice(session, {
+              freq: 110.00, start: t0 + 3.20, duration: 1.72,
+              attack: 0.54, release: 0.76, gain: 0.21, pan: -0.18
+            });
+            // Upper Bass E3 (164.81 Hz)
+            scheduleChoirVoice(session, {
+              freq: 164.81, start: t0 + 3.22, duration: 1.70,
+              attack: 0.52, release: 0.74, gain: 0.15, pan: -0.28
+            });
+            // Tenor C4 (261.63 Hz)
+            scheduleChoirVoice(session, {
+              freq: 261.63, start: t0 + 3.22, duration: 1.70,
+              attack: 0.52, release: 0.74, gain: 0.16, pan: 0.18
+            });
+            // Alto E4 (329.63 Hz)
+            scheduleChoirVoice(session, {
+              freq: 329.63, start: t0 + 3.24, duration: 1.72,
+              attack: 0.50, release: 0.74, gain: 0.15, pan: -0.30
+            });
+            // Treble descends gracefully: B4 (493.88 Hz) -> A4 (440.00 Hz)
+            scheduleChoirVoice(session, {
+              freq: 493.88, start: t0 + 3.20, duration: 0.88,
+              attack: 0.45, release: 0.55, gain: 0.16, pan: 0.26, bright: true
+            });
+            scheduleChoirVoice(session, {
+              freq: 440.00, start: t0 + 3.92, duration: 1.02,
+              attack: 0.46, release: 0.62, gain: 0.155, pan: 0.24, bright: true
+            });
+            // Subtle medieval portative shimmer on Chord 3
+            schedulePortativeShimmer(session, 659.25, t0 + 3.24, 0.019, -0.14);
+
+            /* -----------------------------------------------------------------
+               CHORD 4 (4.8s – 6.5s + cathedral reverb tail):
+               Luminous E Major Tierce de Picardie
+               Poignant Tudor 4-3 suspension (A4 -> G#4 at 5.45s right as
+               "from Dave and Roz" settles), Treble holds shimmering B4
+               ----------------------------------------------------------------- */
+            // Deep Pedal Bass E2 (82.41 Hz)
+            scheduleChoirVoice(session, {
+              freq: 82.41, start: t0 + 4.80, duration: 1.70,
+              attack: 0.62, release: 1.25, gain: 0.22, pan: -0.10
+            });
+            // Upper Bass E3 (164.81 Hz)
+            scheduleChoirVoice(session, {
+              freq: 164.81, start: t0 + 4.80, duration: 1.70,
+              attack: 0.56, release: 1.20, gain: 0.18, pan: -0.24
+            });
+            // Tenor B3 (246.94 Hz)
+            scheduleChoirVoice(session, {
+              freq: 246.94, start: t0 + 4.82, duration: 1.68,
+              attack: 0.56, release: 1.18, gain: 0.165, pan: 0.16
+            });
+            // Alto E4 (329.63 Hz)
+            scheduleChoirVoice(session, {
+              freq: 329.63, start: t0 + 4.82, duration: 1.68,
+              attack: 0.55, release: 1.18, gain: 0.155, pan: -0.32
+            });
+            // Inner Voice holds A4 (440.00 Hz) as Tudor 4-3 suspension...
+            scheduleChoirVoice(session, {
+              freq: 440.00, start: t0 + 4.78, duration: 0.78,
+              attack: 0.44, release: 0.48, gain: 0.145, pan: 0.08
+            });
+            // ...resolving warmly to Tierce de Picardie G#4 (415.30 Hz) at 5.45s
+            scheduleChoirVoice(session, {
+              freq: 415.30, start: t0 + 5.45, duration: 1.12,
+              attack: 0.50, release: 1.22, gain: 0.17, pan: 0.08, bright: true
+            });
+            // Treble holds shimmering B4 (493.88 Hz) across the resolution
+            scheduleChoirVoice(session, {
+              freq: 493.88, start: t0 + 4.84, duration: 1.66,
+              attack: 0.58, release: 1.25, gain: 0.165, pan: 0.28, bright: true
+            });
+            // Delicate golden portative shimmer on final E Major & G# resolution
+            schedulePortativeShimmer(session, 659.25, t0 + 4.82, 0.022, 0.0);
+            schedulePortativeShimmer(session, 830.61, t0 + 5.46, 0.016, 0.22);
+          }
+
+          return {
+            unlock: unlock,
+            playScore: playScore,
+            stopAll: stopAll,
+            setMuted: setMuted
+          };
+        })();
+
+        /* ---------------------------------------------------------------------
+           CANVAS & ANIMATION RUNTIME STATE
+           --------------------------------------------------------------------- */
+        let width = window.innerWidth;
+        let height = window.innerHeight;
+        let dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+
+        // 'cover' = calm snowfall behind cover; 'playing' = active choreographed card
+        let mode = 'cover';
+        let clock = 0; // continuous clock for ambient snowfall on cover & active card
+        let elapsed = 0; // sequence timeline clock (starts at 0 when Open/Replay clicked)
+        let lastFrameTime = null;
+        let rafId = null;
+        let resizeTimer = null;
+
+        let cueState = {
+          musicTriggered: false,
+          wishShown: false,
+          ruleShown: false,
+          sigShown: false,
+          replayShown: false
+        };
+
+        // Offscreen buffers for crisp champagne-gold text & organic wind erosion mask
+        const textCanvas = document.createElement('canvas');
+        const textCtx = textCanvas.getContext('2d');
+        const workCanvas = document.createElement('canvas');
+        const workCtx = workCanvas.getContext('2d');
+
+        let textBounds = { x: 0, y: 0, w: 0, h: 0 };
+
+        // Particle arrays
+        let ambientSnow = [];
+        let flurrySnow = [];
+        let textParticles = [];
+        let letterGlints = [];
+        let microSparkles = [];
+        let ambientGlints = [];
+        let windWisps = [];
+
+        /* ---------------------------------------------------------------------
+           MATH & EASING HELPERS
+           --------------------------------------------------------------------- */
+        function clamp(val, min, max) {
+          return Math.max(min, Math.min(max, val));
+        }
+
+        function lerp(a, b, t) {
+          return a + (b - a) * t;
+        }
+
+        function easeOutCubic(t) {
+          const p = clamp(t, 0, 1);
+          return 1 - Math.pow(1 - p, 3);
+        }
+
+        function easeInOutSine(t) {
+          const p = clamp(t, 0, 1);
+          return -(Math.cos(Math.PI * p) - 1) / 2;
+        }
+
+        function rand(min, max) {
+          return min + Math.random() * (max - min);
+        }
+
+        function getGustStrength(t) {
+          if (t <= TIMELINE.gustStart || t >= TIMELINE.gustEnd) return 0;
+          if (t < TIMELINE.gustPeak) {
+            const p = (t - TIMELINE.gustStart) / (TIMELINE.gustPeak - TIMELINE.gustStart);
+            return easeInOutSine(p);
+          } else {
+            const p = (t - TIMELINE.gustPeak) / (TIMELINE.gustEnd - TIMELINE.gustPeak);
+            return 1 - easeInOutSine(p);
+          }
+        }
+
+        /* ---------------------------------------------------------------------
+           RESPONSIVE HIGH-DPI CANVAS SETUP
+           --------------------------------------------------------------------- */
+        function resizeCanvas() {
+          width = window.innerWidth;
+          height = window.innerHeight;
+          dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+
+          canvas.width = Math.round(width * dpr);
+          canvas.height = Math.round(height * dpr);
+          canvas.style.width = width + 'px';
+          canvas.style.height = height + 'px';
+
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        /* ---------------------------------------------------------------------
+           OFFSCREEN GOLD-FOIL LETTERING & PIXEL SAMPLING
+           --------------------------------------------------------------------- */
+        function buildTextAndParticles(preserveDissolvedState) {
+          const isNarrow = width < 600;
+          const lines = isNarrow ? ['HAPPY', 'CHRISTMAS'] : ['HAPPY CHRISTMAS'];
+
+          const safeWidth = Math.max(240, width - Math.max(64, width * 0.16));
+          let fontSize = isNarrow
+            ? clamp(safeWidth / 8.2, 28, 56)
+            : clamp(safeWidth / 14.2, 30, 74);
+          fontSize = Math.min(fontSize, height * (isNarrow ? 0.11 : 0.15));
+
+          const letterSpacing = fontSize * (isNarrow ? 0.22 : 0.25);
+          const lineHeight = fontSize * 1.38;
+          const fontSpec = `400 ${fontSize}px 'Cormorant Garamond', 'Georgia', 'Baskerville', serif`;
+
+          textCtx.save();
+          textCtx.font = fontSpec;
+          const lineWidths = lines.map(function (line) {
+            let total = 0;
+            for (let i = 0; i < line.length; i++) {
+              total += textCtx.measureText(line[i]).width;
+              if (i < line.length - 1) total += letterSpacing;
+            }
+            return total;
+          });
+          textCtx.restore();
+
+          const maxLineW = Math.max.apply(null, lineWidths);
+          const padX = Math.ceil(fontSize * 0.85);
+          const padY = Math.ceil(fontSize * 0.75);
+
+          const boxW = Math.ceil(maxLineW + padX * 2);
+          const boxH = Math.ceil(lines.length * lineHeight + padY * 2);
+
+          textBounds = {
+            x: Math.round((width - boxW) * 0.5),
+            y: Math.round((height - boxH) * 0.48),
+            w: boxW,
+            h: boxH
+          };
+
+          const pixelW = Math.max(1, Math.round(boxW * dpr));
+          const pixelH = Math.max(1, Math.round(boxH * dpr));
+
+          textCanvas.width = pixelW;
+          textCanvas.height = pixelH;
+          workCanvas.width = pixelW;
+          workCanvas.height = pixelH;
+
+          textCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          textCtx.clearRect(0, 0, boxW, boxH);
+
+          // Champagne-gold metallic foil gradient
+          const foilGrad = textCtx.createLinearGradient(0, padY * 0.5, boxW, boxH - padY * 0.5);
+          foilGrad.addColorStop(0.0, '#c6a250');
+          foilGrad.addColorStop(0.24, '#ebd7a7');
+          foilGrad.addColorStop(0.48, '#fff7e0');
+          foilGrad.addColorStop(0.72, '#d8be89');
+          foilGrad.addColorStop(1.0, '#efe0b3');
+
+          textCtx.font = fontSpec;
+          textCtx.textBaseline = 'middle';
+          textCtx.textAlign = 'left';
+          textCtx.fillStyle = foilGrad;
+
+          textCtx.shadowColor = 'rgba(216, 190, 137, 0.3)';
+          textCtx.shadowBlur = Math.max(8, fontSize * 0.24);
+          textCtx.shadowOffsetX = 0;
+          textCtx.shadowOffsetY = 0;
+
+          lines.forEach(function (line, lineIndex) {
+            const lw = lineWidths[lineIndex];
+            let cursorX = (boxW - lw) * 0.5;
+            const baselineY = padY + (lineIndex + 0.5) * lineHeight;
+
+            for (let i = 0; i < line.length; i++) {
+              const ch = line[i];
+              textCtx.fillText(ch, cursorX, baselineY);
+              cursorX += textCtx.measureText(ch).width + letterSpacing;
+            }
+          });
+
+          textCtx.shadowBlur = 0;
+          textCtx.shadowColor = 'transparent';
+
+          if (preserveDissolvedState && mode === 'playing' && elapsed > TIMELINE.dissolveStart) {
+            return;
+          }
+
+          // Sample crisp letter pixels on a 1x CSS-pixel buffer
+          const sampleCanvas = document.createElement('canvas');
+          sampleCanvas.width = boxW;
+          sampleCanvas.height = boxH;
+          const sampleCtx = sampleCanvas.getContext('2d');
+          sampleCtx.drawImage(textCanvas, 0, 0, boxW, boxH);
+
+          const imgData = sampleCtx.getImageData(0, 0, boxW, boxH).data;
+          const sampledPoints = [];
+          const step = width < 520 ? 2 : width < 1100 ? 2 : 3;
+
+          for (let y = 0; y < boxH; y += step) {
+            for (let x = 0; x < boxW; x += step) {
+              const alpha = imgData[(y * boxW + x) * 4 + 3];
+              if (alpha > 115) {
+                sampledPoints.push({
+                  lx: x + rand(-0.6, 0.6),
+                  ly: y + rand(-0.6, 0.6),
+                  alpha: alpha / 255
+                });
+              }
+            }
+          }
+
+          const maxParticles = width < 600 ? 1500 : 2300;
+          let selectedPoints = sampledPoints;
+          if (sampledPoints.length > maxParticles) {
+            selectedPoints = [];
+            const stride = sampledPoints.length / maxParticles;
+            for (let i = 0; i < maxParticles; i++) {
+              selectedPoints.push(sampledPoints[Math.floor(i * stride)]);
+            }
+          }
+
+          textParticles = selectedPoints.map(function (pt) {
+            const worldX = textBounds.x + pt.lx;
+            const worldY = textBounds.y + pt.ly;
+            const waveOffset = Math.sin(pt.ly * 0.09) * 16 + rand(-24, 24);
+            const isFrostAccent = Math.random() < 0.24;
+            const colorPool = isFrostAccent
+              ? [PALETTE.frostWhite, PALETTE.ivory, PALETTE.frostBlue]
+              : [PALETTE.goldBright, PALETTE.goldChampagne, PALETTE.goldWarm, PALETTE.ivory];
+
+            return {
+              x: worldX,
+              y: worldY,
+              localX: pt.lx,
+              localY: pt.ly,
+              triggerX: pt.lx + waveOffset,
+              released: false,
+              age: 0,
+              life: rand(1.6, 3.0),
+              vx: rand(28, 76),
+              vy: rand(-28, 16),
+              size: rand(0.9, 2.3),
+              baseAlpha: clamp(pt.alpha * rand(0.75, 1.0), 0.45, 1),
+              color: colorPool[Math.floor(Math.random() * colorPool.length)],
+              swirlFreq: rand(2.1, 4.6),
+              swirlAmp: rand(18, 52),
+              phase: rand(0, Math.PI * 2),
+              shimmerSpeed: rand(5, 12),
+              isStarDust: Math.random() < 0.14
+            };
+          });
+
+          // Twinkling four-point star glints anchored onto letterform strokes
+          letterGlints = [];
+          const glintCount = clamp(Math.round(boxW / 18), 18, 36);
+          if (sampledPoints.length > 0) {
+            for (let i = 0; i < glintCount; i++) {
+              const pt = sampledPoints[Math.floor(Math.random() * sampledPoints.length)];
+              letterGlints.push({
+                lx: pt.lx,
+                ly: pt.ly,
+                size: rand(4.5, 11.2),
+                phase: rand(0, Math.PI * 2),
+                speed: rand(1.8, 3.3),
+                delay: rand(0.25, 1.25),
+                rotation: rand(-0.2, 0.2),
+                tint: Math.random() < 0.72 ? PALETTE.goldBright : PALETTE.frostWhite
+              });
+            }
+          }
+
+          // Fine micro-sparkles drifting subtly across the lettering
+          microSparkles = [];
+          const sparkleCount = clamp(Math.round(boxW / 8.5), 42, 84);
+          if (sampledPoints.length > 0) {
+            for (let i = 0; i < sparkleCount; i++) {
+              const pt = sampledPoints[Math.floor(Math.random() * sampledPoints.length)];
+              const isHalo = Math.random() < 0.34;
+              microSparkles.push({
+                lx: pt.lx + (isHalo ? rand(-16, 16) : rand(-2, 2)),
+                ly: pt.ly + (isHalo ? rand(-14, 14) : rand(-2, 2)),
+                radius: rand(0.65, 1.6),
+                phase: rand(0, Math.PI * 2),
+                speed: rand(2.4, 5.4),
+                driftX: rand(-3.5, 3.5),
+                tint: Math.random() < 0.68 ? PALETTE.goldWarm : PALETTE.frostWhite
+              });
+            }
+          }
+        }
+
+        /* ---------------------------------------------------------------------
+           AMBIENT SNOWFALL, FLURRY GUSTS & DISTANT WINTER GLINTS
+           --------------------------------------------------------------------- */
+        function createSnowflake(randomY) {
+          const r = Math.random();
+          const layer = r < 0.55 ? 0 : r < 0.88 ? 1 : 2;
+          const radii = [rand(0.75, 1.45), rand(1.5, 2.55), rand(2.7, 4.4)];
+          const speeds = [rand(11, 23), rand(23, 40), rand(36, 58)];
+          const alphas = [rand(0.2, 0.44), rand(0.36, 0.66), rand(0.18, 0.35)];
+
+          return {
+            x: rand(-20, width + 20),
+            y: randomY ? rand(-20, height + 20) : rand(-40, -6),
+            layer: layer,
+            radius: radii[layer],
+            vy: speeds[layer],
+            vxBase: rand(-5, 9),
+            swayAmp: rand(8, 25),
+            swayFreq: rand(0.45, 1.15),
+            phase: rand(0, Math.PI * 2),
+            alpha: alphas[layer],
+            warmTint: Math.random() < 0.14
+          };
+        }
+
+        function initAmbientSystems() {
+          const baseCount = clamp(Math.round((width * height) / 9200), 70, 175);
+          ambientSnow = [];
+          for (let i = 0; i < baseCount; i++) {
+            ambientSnow.push(createSnowflake(true));
+          }
+
+          flurrySnow = [];
+
+          ambientGlints = [];
+          const skyGlintCount = clamp(Math.round(width / 95), 8, 18);
+          for (let i = 0; i < skyGlintCount; i++) {
+            ambientGlints.push({
+              x: rand(width * 0.08, width * 0.92),
+              y: rand(height * 0.1, height * 0.9),
+              size: rand(3.0, 6.2),
+              phase: rand(0, Math.PI * 2),
+              speed: rand(0.55, 1.15),
+              driftY: rand(3, 8),
+              tint: Math.random() < 0.6 ? PALETTE.goldChampagne : PALETTE.ivory
+            });
+          }
+
+          windWisps = [];
+          for (let i = 0; i < 4; i++) {
+            windWisps.push({
+              yRatio: 0.24 + i * 0.17 + rand(-0.04, 0.04),
+              amp: rand(18, 42),
+              wavelength: rand(0.004, 0.007),
+              phase: rand(0, Math.PI * 2),
+              speed: rand(2.4, 4.0),
+              thickness: rand(24, 58)
+            });
+          }
+        }
+
+        function spawnFlurryFlake() {
+          const depth = Math.random();
+          const isForeground = depth > 0.86;
+          return {
+            x: rand(-90, -8),
+            y: rand(-height * 0.15, height * 1.08),
+            vx: lerp(270, 650, depth) * (width < 600 ? 0.72 : 1),
+            vy: rand(-55, 85),
+            radius: isForeground ? rand(2.6, 4.8) : rand(0.85, 2.35),
+            alpha: isForeground ? rand(0.16, 0.34) : rand(0.32, 0.78),
+            swirlAmp: rand(24, 78),
+            swirlFreq: rand(2.2, 4.6),
+            phase: rand(0, Math.PI * 2),
+            streak: isForeground ? 1.8 : rand(2.2, 4.8),
+            isGoldDust: Math.random() < 0.12
+          };
+        }
+
+        /* ---------------------------------------------------------------------
+           DRAWING PRIMITIVES
+           --------------------------------------------------------------------- */
+        function drawFourPointStar(x, y, radius, alpha, color, rotation) {
+          if (alpha <= 0.01 || radius <= 0.5) return;
+
+          ctx.save();
+          ctx.translate(x, y);
+          if (rotation) ctx.rotate(rotation);
+          ctx.globalAlpha = clamp(alpha, 0, 1);
+
+          const haloRadius = radius * 1.45;
+          const halo = ctx.createRadialGradient(0, 0, 0, 0, 0, haloRadius);
+          halo.addColorStop(0, color);
+          halo.addColorStop(0.32, 'rgba(216, 190, 137, 0.32)');
+          halo.addColorStop(1, 'rgba(216, 190, 137, 0)');
+          ctx.fillStyle = halo;
+          ctx.beginPath();
+          ctx.arc(0, 0, haloRadius, 0, Math.PI * 2);
+          ctx.fill();
+
+          const inner = radius * 0.15;
+          ctx.fillStyle = color;
+          ctx.beginPath();
+          ctx.moveTo(0, -radius);
+          ctx.quadraticCurveTo(inner * 0.35, -inner * 0.35, radius, 0);
+          ctx.quadraticCurveTo(inner * 0.35, inner * 0.35, 0, radius);
+          ctx.quadraticCurveTo(-inner * 0.35, inner * 0.35, -radius, 0);
+          ctx.quadraticCurveTo(-inner * 0.35, -inner * 0.35, 0, -radius);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(0, 0, Math.max(0.7, radius * 0.14), 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.restore();
+        }
+
+        function drawSoftFlake(x, y, radius, alpha, warmTint) {
+          if (radius <= 2.3) {
+            ctx.fillStyle = warmTint
+              ? `rgba(246, 238, 220, ${alpha})`
+              : `rgba(242, 247, 255, ${alpha})`;
+            ctx.beginPath();
+            ctx.arc(x, y, radius, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            const grad = ctx.createRadialGradient(x, y, 0, x, y, radius);
+            const rgb = warmTint ? '246, 238, 220' : '244, 249, 255';
+            grad.addColorStop(0, `rgba(${rgb}, ${alpha})`);
+            grad.addColorStop(0.55, `rgba(${rgb}, ${alpha * 0.45})`);
+            grad.addColorStop(1, `rgba(${rgb}, 0)`);
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(x, y, radius, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        /* ---------------------------------------------------------------------
+           PHASE 1 & 2: GOLD-FOIL "HAPPY CHRISTMAS", GLINTS & DISSOLUTION
+           --------------------------------------------------------------------- */
+        function renderOpeningText(t) {
+          if (t >= TIMELINE.dissolveEnd + 0.15) return undefined;
+
+          const fadeProgress = clamp(
+            (t - TIMELINE.textFadeStart) / (TIMELINE.textFadeEnd - TIMELINE.textFadeStart),
+            0,
+            1
+          );
+          const textAlpha = easeOutCubic(fadeProgress);
+          if (textAlpha <= 0.005) return undefined;
+
+          workCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          workCtx.clearRect(0, 0, textBounds.w, textBounds.h);
+          workCtx.globalCompositeOperation = 'source-over';
+          workCtx.drawImage(textCanvas, 0, 0, textBounds.w, textBounds.h);
+
+          // Luminous champagne-gold metallic sheen gliding across letters
+          if (t > 0.45 && t < TIMELINE.dissolveEnd) {
+            const sheenCycle = ((t - 0.45) % 2.3) / 2.3;
+            const sheenX = lerp(-textBounds.w * 0.35, textBounds.w * 1.35, easeInOutSine(sheenCycle));
+            const bandW = Math.max(90, textBounds.w * 0.24);
+            const sheenGrad = workCtx.createLinearGradient(
+              sheenX - bandW,
+              0,
+              sheenX + bandW,
+              textBounds.h * 0.65
+            );
+            sheenGrad.addColorStop(0, 'rgba(255, 250, 232, 0)');
+            sheenGrad.addColorStop(0.45, 'rgba(255, 250, 232, 0.38)');
+            sheenGrad.addColorStop(0.55, 'rgba(255, 255, 255, 0.5)');
+            sheenGrad.addColorStop(1, 'rgba(255, 250, 232, 0)');
+
+            workCtx.globalCompositeOperation = 'source-atop';
+            workCtx.fillStyle = sheenGrad;
+            workCtx.fillRect(0, 0, textBounds.w, textBounds.h);
+            workCtx.globalCompositeOperation = 'source-over';
+          }
+
+          // Smooth left-to-right wind erosion mask synchronized with particle release
+          let frontLocalX = -120;
+          if (t >= TIMELINE.dissolveStart) {
+            const sweepRaw = clamp(
+              (t - TIMELINE.dissolveStart) / (TIMELINE.dissolveEnd - TIMELINE.dissolveStart),
+              0,
+              1
+            );
+            const sweepEased = easeInOutSine(sweepRaw);
+            frontLocalX = lerp(-55, textBounds.w + 85, sweepEased);
+
+            const feather = 46;
+            const maskGrad = workCtx.createLinearGradient(
+              frontLocalX - feather,
+              0,
+              frontLocalX + feather,
+              0
+            );
+            maskGrad.addColorStop(0, 'rgba(0, 0, 0, 0)');
+            maskGrad.addColorStop(1, 'rgba(0, 0, 0, 1)');
+
+            workCtx.globalCompositeOperation = 'destination-in';
+            workCtx.fillStyle = maskGrad;
+            workCtx.fillRect(0, 0, textBounds.w, textBounds.h);
+            workCtx.globalCompositeOperation = 'source-over';
+          }
+
+          ctx.save();
+          ctx.globalAlpha = textAlpha;
+          const enterLift = (1 - textAlpha) * 6;
+          ctx.drawImage(
+            workCanvas,
+            textBounds.x,
+            textBounds.y + enterLift,
+            textBounds.w,
+            textBounds.h
+          );
+          ctx.restore();
+
+          // Twinkling 4-point star glints & fine micro-sparkles on intact letters
+          const glitterEnvelope =
+            t < TIMELINE.dissolveStart
+              ? clamp((t - 0.35) / 0.9, 0, 1)
+              : 1 - clamp((t - TIMELINE.dissolveStart) / 1.9, 0, 1);
+
+          if (glitterEnvelope > 0.01) {
+            for (let i = 0; i < letterGlints.length; i++) {
+              const g = letterGlints[i];
+              if (t >= TIMELINE.dissolveStart && g.lx < frontLocalX + 10) continue;
+              if (t < g.delay) continue;
+
+              const pulse = Math.pow(0.5 + 0.5 * Math.sin(t * g.speed + g.phase), 2.5);
+              const alpha = pulse * glitterEnvelope * 0.92;
+              if (alpha > 0.04) {
+                const gx = textBounds.x + g.lx;
+                const gy = textBounds.y + g.ly + enterLift;
+                const scaledSize = g.size * (0.55 + 0.55 * pulse);
+                drawFourPointStar(gx, gy, scaledSize, alpha, g.tint, g.rotation + t * 0.14);
+              }
+            }
+
+            ctx.save();
+            for (let i = 0; i < microSparkles.length; i++) {
+              const s = microSparkles[i];
+              if (t >= TIMELINE.dissolveStart && s.lx < frontLocalX + 6) continue;
+
+              const twinkle = Math.pow(0.5 + 0.5 * Math.sin(t * s.speed + s.phase), 2.9);
+              const alpha = twinkle * glitterEnvelope * 0.86;
+              if (alpha > 0.04) {
+                const sx = textBounds.x + s.lx + Math.sin(t * 0.9 + s.phase) * s.driftX;
+                const sy = textBounds.y + s.ly + Math.cos(t * 0.7 + s.phase) * 2.4 + enterLift;
+                ctx.globalAlpha = alpha;
+                ctx.fillStyle = s.tint;
+                ctx.beginPath();
+                ctx.arc(sx, sy, s.radius, 0, Math.PI * 2);
+                ctx.fill();
+              }
+            }
+            ctx.restore();
+          }
+
+          return frontLocalX;
+        }
+
+        function updateAndRenderTextParticles(dt, t, gust, frontLocalX) {
+          if (t < TIMELINE.dissolveStart - 0.05) return;
+
+          const speedScale = width < 600 ? 0.75 : 1.0;
+
+          ctx.save();
+          for (let i = 0; i < textParticles.length; i++) {
+            const p = textParticles[i];
+
+            if (!p.released && frontLocalX !== undefined && frontLocalX >= p.triggerX) {
+              p.released = true;
+              p.age = 0;
+              p.vx = rand(40, 110) * speedScale;
+              p.vy = rand(-42, 18);
+            }
+
+            if (!p.released) continue;
+
+            p.age += dt;
+            if (p.age >= p.life || p.x > width + 80 || p.y < -80 || p.y > height + 80) {
+              continue;
+            }
+
+            const breezeForce = (195 + gust * 540) * speedScale;
+            p.vx += breezeForce * dt * (0.65 + 0.5 * Math.sin(p.phase));
+            const swirlY =
+              Math.sin(t * p.swirlFreq + p.phase + p.x * 0.008) * p.swirlAmp - 18 * gust;
+            p.vy = lerp(p.vy, swirlY, clamp(dt * 3.5, 0, 1));
+
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+
+            const lifeRatio = p.age / p.life;
+            const birthBoost = p.age < 0.18 ? 1.15 : 1.0;
+            const fadeOut = 1 - Math.pow(lifeRatio, 1.55);
+            const shimmer = 0.68 + 0.32 * Math.sin(t * p.shimmerSpeed + p.phase);
+            const alpha = clamp(p.baseAlpha * fadeOut * shimmer * birthBoost, 0, 1);
+
+            if (alpha <= 0.015) continue;
+
+            if (p.isStarDust && p.age < 1.1 && shimmer > 0.82) {
+              drawFourPointStar(p.x, p.y, p.size * 2.5, alpha * 0.85, p.color, p.phase);
+            } else {
+              ctx.globalAlpha = alpha;
+              ctx.fillStyle = p.color;
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.size * (1 - lifeRatio * 0.28), 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+          ctx.restore();
+        }
+
+        /* ---------------------------------------------------------------------
+           SNOWFALL, SWIRLING FLURRY & CALM SKY GLINTS
+           --------------------------------------------------------------------- */
+        function updateAndRenderSnow(dt, animT, gust) {
+          const gustVxFactor = (width < 600 ? 295 : 450) * gust;
+
+          // Subtle sweeping snow-mist ribbons during peak flurry
+          if (gust > 0.08 && !prefersReducedMotion) {
+            ctx.save();
+            for (let i = 0; i < windWisps.length; i++) {
+              const w = windWisps[i];
+              const baseY = height * w.yRatio;
+              const wispAlpha = gust * 0.036;
+              const grad = ctx.createLinearGradient(0, baseY, width, baseY);
+              grad.addColorStop(0, 'rgba(232, 240, 252, 0)');
+              grad.addColorStop(0.3, `rgba(232, 240, 252, ${wispAlpha})`);
+              grad.addColorStop(0.7, `rgba(246, 240, 224, ${wispAlpha * 0.9})`);
+              grad.addColorStop(1, 'rgba(232, 240, 252, 0)');
+
+              ctx.strokeStyle = grad;
+              ctx.lineWidth = w.thickness;
+              ctx.lineCap = 'round';
+              ctx.beginPath();
+              for (let x = -40; x <= width + 40; x += 64) {
+                const y =
+                  baseY +
+                  Math.sin(x * w.wavelength - animT * w.speed + w.phase) *
+                    w.amp *
+                    (0.4 + gust * 0.8);
+                if (x === -40) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+              }
+              ctx.stroke();
+            }
+            ctx.restore();
+          }
+
+          // Continuous 3-layer ambient winter snowfall
+          for (let i = 0; i < ambientSnow.length; i++) {
+            const f = ambientSnow[i];
+            const depthBoost = f.layer === 0 ? 0.58 : f.layer === 1 ? 1.0 : 1.32;
+            const sway = Math.sin(animT * f.swayFreq + f.phase) * f.swayAmp;
+
+            const vx = f.vxBase + sway + gustVxFactor * depthBoost;
+            const vy =
+              f.vy * (1 + gust * 0.35) +
+              Math.cos(animT * 2.2 + f.phase) * gust * 42 * depthBoost;
+
+            f.x += vx * dt;
+            f.y += vy * dt;
+
+            if (f.y > height + 16) {
+              f.y = -12;
+              f.x = rand(-20, width + 20);
+            } else if (f.y < -24) {
+              f.y = height + 12;
+            }
+            if (f.x > width + 24) {
+              f.x = -16;
+              f.y = rand(-10, height + 10);
+            } else if (f.x < -28) {
+              f.x = width + 16;
+            }
+
+            if (gust > 0.3 && f.layer < 2 && !prefersReducedMotion) {
+              const stretch = 1 + gust * 2.25 * depthBoost;
+              ctx.save();
+              ctx.strokeStyle = f.warmTint
+                ? `rgba(246, 238, 220, ${f.alpha * 0.85})`
+                : `rgba(242, 247, 255, ${f.alpha * 0.85})`;
+              ctx.lineWidth = f.radius * 1.15;
+              ctx.lineCap = 'round';
+              ctx.beginPath();
+              ctx.moveTo(f.x - stretch * 3.2, f.y - vy * 0.008);
+              ctx.lineTo(f.x, f.y);
+              ctx.stroke();
+              ctx.restore();
+            } else {
+              drawSoftFlake(f.x, f.y, f.radius, f.alpha, f.warmTint);
+            }
+          }
+
+          // Layered swirling snow flurry spawned dynamically during the gust
+          if (gust > 0.05 && !prefersReducedMotion) {
+            const targetSpawnPerSec = (width < 600 ? 72 : 122) * gust;
+            const spawnFloat = targetSpawnPerSec * dt;
+            const spawnCount = Math.floor(spawnFloat) + (Math.random() < spawnFloat % 1 ? 1 : 0);
+            for (let s = 0; s < spawnCount; s++) {
+              if (flurrySnow.length < 270) {
+                flurrySnow.push(spawnFlurryFlake());
+              }
+            }
+          }
+
+          for (let i = flurrySnow.length - 1; i >= 0; i--) {
+            const fl = flurrySnow[i];
+            const windFactor = 0.35 + gust * 0.95;
+            const swirl = Math.sin(animT * fl.swirlFreq + fl.phase) * fl.swirlAmp;
+
+            fl.x += fl.vx * windFactor * dt;
+            fl.y += (fl.vy + swirl) * dt;
+
+            if (fl.x > width + 80 || fl.y < -120 || fl.y > height + 120) {
+              flurrySnow.splice(i, 1);
+              continue;
+            }
+
+            const fadeOutEdge =
+              fl.x > width * 0.86 ? clamp(1 - (fl.x - width * 0.86) / (width * 0.2), 0, 1) : 1;
+            const a = fl.alpha * fadeOutEdge * clamp(0.25 + gust * 0.9, 0.25, 1);
+
+            if (fl.radius <= 2.4 && gust > 0.2) {
+              ctx.save();
+              ctx.strokeStyle = fl.isGoldDust
+                ? `rgba(235, 214, 162, ${a})`
+                : `rgba(246, 250, 255, ${a})`;
+              ctx.lineWidth = fl.radius * 1.1;
+              ctx.lineCap = 'round';
+              ctx.beginPath();
+              ctx.moveTo(fl.x - fl.streak * (1.8 + gust * 3.5), fl.y - (fl.vy + swirl) * 0.012);
+              ctx.lineTo(fl.x, fl.y);
+              ctx.stroke();
+              ctx.restore();
+            } else {
+              drawSoftFlake(fl.x, fl.y, fl.radius, a, fl.isGoldDust);
+            }
+          }
+
+          // Sparse understated glints in the tranquil night sky
+          const calmShimmerFactor =
+            mode === 'playing' && elapsed > TIMELINE.wishReveal
+              ? clamp((elapsed - TIMELINE.wishReveal) / 2.0, 0.25, 1)
+              : 0.28;
+
+          for (let i = 0; i < ambientGlints.length; i++) {
+            const ag = ambientGlints[i];
+            ag.y += ag.driftY * dt;
+            if (ag.y > height + 20) {
+              ag.y = -15;
+              ag.x = rand(width * 0.08, width * 0.92);
+            }
+            const pulse = Math.pow(0.5 + 0.5 * Math.sin(animT * ag.speed + ag.phase), 4.2);
+            const alpha = pulse * 0.42 * calmShimmerFactor;
+            if (alpha > 0.025) {
+              drawFourPointStar(ag.x, ag.y, ag.size, alpha, ag.tint, animT * 0.08 + ag.phase);
+            }
+          }
+        }
+
+        /* ---------------------------------------------------------------------
+           CHOREOGRAPHED CUES: MUSIC START, FINAL TEXT REVEALS & REPLAY BUTTON
+           --------------------------------------------------------------------- */
+        function updateChoreographedCues(t) {
+          // 2.2s: Start the ~6.5-second medieval choral cue just before text blows away
+          if (!cueState.musicTriggered && t >= TIMELINE.musicStart) {
+            cueState.musicTriggered = true;
+            ChoralEngine.playScore();
+          }
+
+          // 5.7s: "And best wishes for the coming year" fades up
+          if (!cueState.wishShown && t >= TIMELINE.wishReveal) {
+            cueState.wishShown = true;
+            finalWishEl.classList.add('visible');
+          }
+
+          // 6.8s: Delicate champagne-gold hairline divider draws gently outward
+          if (!cueState.ruleShown && t >= TIMELINE.ruleReveal) {
+            cueState.ruleShown = true;
+            goldRuleEl.classList.add('visible');
+          }
+
+          // 7.2s: "from Dave and Roz" fades up (settling right as Tierce de Picardie resolves)
+          if (!cueState.sigShown && t >= TIMELINE.sigReveal) {
+            cueState.sigShown = true;
+            finalSignatureEl.classList.add('visible');
+          }
+
+          // 9.6s: Subtle Replay button fades in at bottom center
+          if (!cueState.replayShown && t >= TIMELINE.replayReveal) {
+            cueState.replayShown = true;
+            replayWrapEl.classList.add('visible');
+          }
+        }
+
+        /* ---------------------------------------------------------------------
+           MAIN 60FPS ANIMATION LOOP
+           --------------------------------------------------------------------- */
+        function animate(timestamp) {
+          if (lastFrameTime === null) {
+            lastFrameTime = timestamp;
+          }
+          const dt = Math.min((timestamp - lastFrameTime) / 1000, 0.05);
+          lastFrameTime = timestamp;
+          clock += dt;
+
+          ctx.clearRect(0, 0, width, height);
+
+          // Subtle breathing warm moonlight halo behind center
+          const moonPulse = 0.032 + 0.012 * Math.sin(clock * 0.55);
+          const moonGrad = ctx.createRadialGradient(
+            width * 0.5,
+            height * 0.48,
+            0,
+            width * 0.5,
+            height * 0.48,
+            Math.max(width, height) * 0.44
+          );
+          moonGrad.addColorStop(0, `rgba(216, 190, 137, ${moonPulse})`);
+          moonGrad.addColorStop(1, 'rgba(216, 190, 137, 0)');
+          ctx.fillStyle = moonGrad;
+          ctx.fillRect(0, 0, width, height);
+
+          if (mode === 'playing') {
+            elapsed += dt;
+            const gust = prefersReducedMotion ? 0 : getGustStrength(elapsed);
+
+            if (prefersReducedMotion) {
+              const rmFadeIn = easeOutCubic(clamp((elapsed - 0.15) / 1.2, 0, 1));
+              const rmFadeOut = 1 - easeInOutSine(clamp((elapsed - 2.9) / 1.9, 0, 1));
+              const rmAlpha = rmFadeIn * rmFadeOut;
+              if (rmAlpha > 0.005) {
+                ctx.save();
+                ctx.globalAlpha = rmAlpha;
+                ctx.drawImage(textCanvas, textBounds.x, textBounds.y, textBounds.w, textBounds.h);
+                ctx.restore();
+              }
+            } else {
+              const frontLocalX = renderOpeningText(elapsed);
+              updateAndRenderTextParticles(dt, elapsed, gust, frontLocalX);
+            }
+
+            updateAndRenderSnow(dt, clock, gust);
+            updateChoreographedCues(elapsed);
+          } else {
+            // Calm tranquil snowfall behind the minimalist opening cover
+            updateAndRenderSnow(dt, clock, 0);
+          }
+
+          rafId = window.requestAnimationFrame(animate);
+        }
+
+        /* ---------------------------------------------------------------------
+           INTERACTIONS: OPEN COVER, REPLAY, MUTE/UNMUTE
+           --------------------------------------------------------------------- */
+        function resetSequenceState() {
+          cueState = {
+            musicTriggered: false,
+            wishShown: false,
+            ruleShown: false,
+            sigShown: false,
+            replayShown: false
+          };
+          elapsed = 0;
+          flurrySnow = [];
+          buildTextAndParticles(false);
+        }
+
+        function openCard() {
+          if (mode === 'playing') return;
+
+          // Unlock Web Audio API inside the user gesture for reliable playback
+          ChoralEngine.unlock();
+
+          // Gently fade out cover over 0.7s and begin choreographed sequence
+          coverLayerEl.classList.add('is-hidden');
+          coverLayerEl.setAttribute('aria-hidden', 'true');
+
+          resetSequenceState();
+          mode = 'playing';
+        }
+
+        function replaySequence() {
+          ChoralEngine.unlock();
+          ChoralEngine.stopAll();
+
+          finalWishEl.classList.add('instant-reset');
+          goldRuleEl.classList.add('instant-reset');
+          finalSignatureEl.classList.add('instant-reset');
+
+          finalWishEl.classList.remove('visible');
+          goldRuleEl.classList.remove('visible');
+          finalSignatureEl.classList.remove('visible');
+          replayWrapEl.classList.remove('visible');
+
+          window.requestAnimationFrame(function () {
+            window.setTimeout(function () {
+              finalWishEl.classList.remove('instant-reset');
+              goldRuleEl.classList.remove('instant-reset');
+              finalSignatureEl.classList.remove('instant-reset');
+            }, 50);
+          });
+
+          resetSequenceState();
+          mode = 'playing';
+        }
+
+        // Clicking anywhere on the cover (or tapping the Open button) opens the card
+        coverLayerEl.addEventListener('click', function (e) {
+          e.stopPropagation();
+          openCard();
+        });
+
+        openBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          openCard();
+        });
+
+        replayBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          replaySequence();
+        });
+
+        // Discreet mute/unmute toggle in top-right corner
+        audioToggleBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const nowMuted = audioToggleBtn.getAttribute('aria-pressed') !== 'true';
+          audioToggleBtn.setAttribute('aria-pressed', String(nowMuted));
+          audioToggleBtn.setAttribute('aria-label', nowMuted ? 'Unmute music' : 'Mute music');
+          ChoralEngine.setMuted(nowMuted);
+        });
+
+        /* ---------------------------------------------------------------------
+           RESPONSIVE RESIZE HANDLING
+           --------------------------------------------------------------------- */
+        window.addEventListener('resize', function () {
+          window.clearTimeout(resizeTimer);
+          resizeTimer = window.setTimeout(function () {
+            resizeCanvas();
+            buildTextAndParticles(true);
+            for (let i = 0; i < ambientSnow.length; i++) {
+              if (ambientSnow[i].x > width) ambientSnow[i].x = rand(0, width);
+              if (ambientSnow[i].y > height) ambientSnow[i].y = rand(0, height);
+            }
+          }, 120);
+        });
+
+        /* ---------------------------------------------------------------------
+           BOOTSTRAP ON WINDOW LOAD
+           --------------------------------------------------------------------- */
+        function startExperience() {
+          resizeCanvas();
+          initAmbientSystems();
+          buildTextAndParticles(false);
+
+          if (rafId) window.cancelAnimationFrame(rafId);
+          lastFrameTime = null;
+          rafId = window.requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('load', function () {
+          if (document.fonts && document.fonts.ready) {
+            const timeoutPromise = new Promise(function (resolve) {
+              window.setTimeout(resolve, 800);
+            });
+            Promise.race([document.fonts.ready, timeoutPromise]).then(startExperience);
+          } else {
+            startExperience();
+          }
+        });
+      } catch (err) {
+        // Graceful fallback if canvas fails
+        const cover = document.getElementById('coverLayer');
+        if (cover) cover.classList.add('is-hidden');
+        ['finalWish', 'goldRule', 'finalSignature'].forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el) el.classList.add('visible');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
